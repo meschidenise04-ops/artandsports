@@ -1,0 +1,61 @@
+@prefix art: <https://meschidenise04-ops.github.io/artandsports/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+
+<https://meschidenise04-ops.github.io/artandsports/ontology> a owl:Ontology .
+
+art:conservedIn a owl:ObjectProperty ;
+    rdfs:label "conservedIn"@en ;
+    rdfs:comment "Links an artwork to the museum that currently holds it."@en ;
+    rdfs:domain art:SportArtwork ;
+    rdfs:range schema:Museum ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+art:copyOf a owl:ObjectProperty ;
+    rdfs:label "copyOf"@en ;
+    rdfs:comment "Links a copy to the original artwork it reproduces."@en ;
+    rdfs:domain art:SportArtwork ;
+    rdfs:range schema:VisualArtwork ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+art:depictsGesture a owl:ObjectProperty ;
+    rdfs:label "depictsGesture"@en ;
+    rdfs:comment "Links an artwork to the athletic gesture it represents."@en ;
+    rdfs:domain art:SportArtwork ;
+    rdfs:range art:AthleticGesture ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+art:depictsSport a owl:ObjectProperty ;
+    rdfs:label "depictsSport"@en ;
+    rdfs:comment "Links an artwork to the sport it represents."@en ;
+    rdfs:domain art:SportArtwork ;
+    rdfs:range art:Sport ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+art:gestureOf a owl:ObjectProperty ;
+    rdfs:label "gestureOf"@en ;
+    rdfs:comment "Links an athletic gesture to the sport it belongs to."@en ;
+    rdfs:domain art:AthleticGesture ;
+    rdfs:range art:Sport ;
+    rdfs:subPropertyOf owl:topObjectProperty .
+
+schema:Museum a owl:Class ;
+    rdfs:label "Museum"@en .
+
+art:AthleticGesture a owl:Class ;
+    rdfs:label "AthleticGesture"@en ;
+    rdfs:comment "A specific movement, pose or moment of an athlete."@en .
+
+art:Sport a owl:Class ;
+    rdfs:label "Sport"@en ;
+    rdfs:comment "A sport or athletic discipline represented in an artwork."@en .
+
+schema:VisualArtwork a owl:Class ;
+    rdfs:label "VisualArtwork"@en .
+
+art:SportArtwork a owl:Class ;
+    rdfs:label "SportArtwork"@en ;
+    rdfs:comment "A visual artwork that represents a sport or an athletic action."@en ;
+    rdfs:subClassOf schema:VisualArtwork .
+
