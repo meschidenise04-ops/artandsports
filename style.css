@@ -1,6 +1,6 @@
-body{font-family:Georgia,serif;margin:0;background:#faf7f2;color:#222;line-height:1.6}
-nav{background:#8a3b22;padding:1rem}
-nav a{color:#fff;text-decoration:none}
-main{max-width:42rem;margin:auto;padding:1rem}
-article{background:#fff;border-left:4px solid #8a3b22;padding:0 1rem;margin:1rem 0}
-a{color:#8a3b22}
+body { font-family: Georgia, serif; margin: 0; background: #faf7f2; color: #222222; line-height: 1.6; }
+nav { background: #00796b; padding: 1rem; }
+nav a { color: #ffffff; text-decoration: none; }
+main { max-width: 42rem; margin: auto; padding: 1rem; }
+article { background: #ffffff; border-left: 4px solid #00796b; padding: 0 1rem; margin: 1rem 0; }
+a { color: #00796b; }
