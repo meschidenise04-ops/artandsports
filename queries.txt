@@ -1,0 +1,46 @@
+# CQ1: Which artworks represent boxing?
+PREFIX art: <https://meschidenise04-ops.github.io/artandsports/ontology#>
+PREFIX schema: <https://schema.org/>
+SELECT DISTINCT ?title WHERE { ?o art:depictsSport/schema:name "Boxing" ; schema:name ?title . }
+
+# CQ2: Which museums hold artworks about rowing?
+PREFIX art: <https://meschidenise04-ops.github.io/artandsports/ontology#>
+PREFIX schema: <https://schema.org/>
+SELECT DISTINCT ?museum WHERE { ?o art:depictsSport/schema:name "Rowing" ; art:conservedIn/schema:name ?museum . }
+
+# CQ3: Which sports appear both in ancient and in later art?
+PREFIX art: <https://meschidenise04-ops.github.io/artandsports/ontology#>
+PREFIX schema: <https://schema.org/>
+SELECT DISTINCT ?sport WHERE {
+ ?a art:depictsSport/schema:name ?sport ; schema:genre "Ancient art" .
+ ?b art:depictsSport/schema:name ?sport ; schema:genre ?g .
+ FILTER(?g != "Ancient art") }
+
+# CQ4: Which artists represented more than one sport?
+PREFIX art: <https://meschidenise04-ops.github.io/artandsports/ontology#>
+PREFIX schema: <https://schema.org/>
+SELECT ?artist WHERE { ?o schema:creator/schema:name ?artist ; art:depictsSport ?s . }
+GROUP BY ?artist HAVING (COUNT(DISTINCT ?s) > 1)
+
+# CQ5: Which artworks are copies of an original?
+PREFIX art: <https://meschidenise04-ops.github.io/artandsports/ontology#>
+PREFIX schema: <https://schema.org/>
+SELECT DISTINCT ?title WHERE { ?o art:copyOf ?original ; schema:name ?title . }
+
+# CQ6: How many artworks are there for each sport?
+PREFIX art: <https://meschidenise04-ops.github.io/artandsports/ontology#>
+PREFIX schema: <https://schema.org/>
+SELECT ?sport (COUNT(DISTINCT ?o) AS ?n) WHERE { ?o art:depictsSport/schema:name ?sport . }
+GROUP BY ?sport ORDER BY ?sport
+
+# CQ7: Which athletic gestures are represented in athletics?
+PREFIX art: <https://meschidenise04-ops.github.io/artandsports/ontology#>
+PREFIX schema: <https://schema.org/>
+SELECT DISTINCT ?gesture WHERE { ?o art:depictsSport/schema:name "Athletics" ; art:depictsGesture/schema:name ?gesture . }
+
+# CQ8: Which artworks are held in New York?
+PREFIX art: <https://meschidenise04-ops.github.io/artandsports/ontology#>
+PREFIX schema: <https://schema.org/>
+SELECT DISTINCT ?title WHERE { ?o schema:name ?title ;
+ art:conservedIn/schema:address/schema:addressLocality "New York" . }
+
