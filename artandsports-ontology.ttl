@@ -59,3 +59,9 @@ art:SportArtwork a owl:Class ;
     rdfs:comment "A visual artwork that represents a sport or an athletic action."@en ;
     rdfs:subClassOf schema:VisualArtwork .
 
+
+<https://meschidenise04-ops.github.io/artandsports/ontology#dating> a <http://www.w3.org/2002/07/owl#DatatypeProperty> ;
+    <http://www.w3.org/2000/01/rdf-schema#label> "dating"@en ;
+    <http://www.w3.org/2000/01/rdf-schema#comment> "Textual dating of an artwork when an exact year is not available."@en ;
+    <http://www.w3.org/2000/01/rdf-schema#domain> <https://meschidenise04-ops.github.io/artandsports/ontology#SportArtwork> ;
+    <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
